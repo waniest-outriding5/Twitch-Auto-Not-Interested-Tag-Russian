@@ -22,10 +22,11 @@
 
   const panel = document.createElement('button');
   Object.assign(panel.style, {
-    position: 'fixed', bottom: '20px', right: '20px', zIndex: 99999,
-    maxWidth: '320px', padding: '10px 15px', background: '#9147ff',
+    position: 'fixed', bottom: '20px', left: '20px', zIndex: 99999,
+    maxWidth: '320px', padding: '10px 15px', background: '#000000',
     color: '#fff', border: 0, borderRadius: '6px', cursor: 'pointer',
-    fontWeight: 'bold', textAlign: 'left', whiteSpace: 'pre-line'
+    fontWeight: 'bold', textAlign: 'left', whiteSpace: 'pre-line',
+    opacity: '0.75'
   });
   document.body.appendChild(panel);
 
