@@ -4,7 +4,7 @@
 // @grant        none
 // @run-at       document-idle
 // @namespace    https://github.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian
-// @version      1.1.0
+// @version      1.1.1
 // @description  Натискає «Нецікаво» для стрімів із тегом «Русский» у каталозі Twitch
 // @updateURL    https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
 // @downloadURL  https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
@@ -79,7 +79,7 @@
 
 
 
-  const onDirectory = () => /^\/directory(\/|$)/.test(location.pathname);
+  const onDirectory = () => /^\/($|directory(\/|$))/.test(location.pathname);
   const syncPanel = () => {
     panel.style.display = onDirectory() ? '' : 'none';
   };
