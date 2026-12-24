@@ -25,7 +25,7 @@ Userscript, який у каталозі Twitch знаходить стріми 
 
 ### 3. Встанови скрипт
 
-**Варіант А:** відкрий [файл скрипту](https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/blob/main/not-interested.user.js) і натисни **Install** у вікні Tampermonkey.
+**Варіант А:** відкрий [файл скрипту](https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js) і натисни **Install** у вікні Tampermonkey.
 
 **Варіант Б (вручну):**
 
