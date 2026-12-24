@@ -4,7 +4,7 @@
 // @grant        none
 // @run-at       document-idle
 // @namespace    https://github.com/USER/REPO
-// @version      1.0.2
+// @version      1.1.0
 // @description  Натискає «Нецікаво» для стрімів із тегом «Русский» у каталозі Twitch
 // @updateURL    https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
 // @downloadURL  https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
@@ -25,19 +25,69 @@
   let clicked = 0;
   let failed = 0;
 
-  const panel = document.createElement('button');
+  const panel = document.createElement('div');
   Object.assign(panel.style, {
-    position: 'fixed', bottom: '20px', left: '20px', zIndex: 99999,
-    maxWidth: '320px', padding: '10px 15px', background: '#000000',
-    color: '#fff', border: 0, borderRadius: '6px', cursor: 'pointer',
-    fontWeight: 'bold', textAlign: 'left', whiteSpace: 'pre-line',
-    opacity: '0.75'
+    position: 'fixed', top: '20px', left: '100px', zIndex: 99999,
+    padding: '10px 15px', background: '#000000', color: '#fff',
+    borderRadius: '6px', cursor: 'move', fontWeight: 'bold',
+    whiteSpace: 'nowrap', opacity: '0.75'
   });
   document.body.appendChild(panel);
 
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  Object.assign(toggle.style, {
+    marginRight: '10px', padding: '4px 10px', background: '#9146ff',
+    color: '#fff', border: 0, borderRadius: '4px', cursor: 'pointer',
+    fontWeight: 'bold'
+  });
+  const status = document.createElement('span');
+  panel.append(toggle, status);
+
+
+  const setPos = (x, y) => {
+    panel.style.left = `clamp(0px, ${x}%, calc(100% - ${panel.offsetWidth}px))`;
+    panel.style.top = `clamp(0px, ${y}%, calc(100% - ${panel.offsetHeight}px))`;
+    panel.style.right = panel.style.bottom = 'auto';
+  };
+
+  const saved = JSON.parse(localStorage.getItem('tni-pos') || 'null');
+  if (saved) requestAnimationFrame(() => setPos(saved.x, saved.y));
+
+  let drag = null;
+  let moved = false;
+
+  panel.style.touchAction = 'none';
+  panel.addEventListener('pointerdown', e => {
+    if (e.target === toggle) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY };
+    moved = false;
+    panel.setPointerCapture(e.pointerId);
+  });
+  panel.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 5) moved = true;
+    if (!moved) return;
+    const x = (e.clientX - drag.dx) / window.innerWidth * 100;
+    const y = (e.clientY - drag.dy) / window.innerHeight * 100;
+    setPos(x, y);
+    localStorage.setItem('tni-pos', JSON.stringify({ x, y }));
+  });
+  panel.addEventListener('pointerup', () => { drag = null; });
+  panel.addEventListener('pointercancel', () => { drag = null; });
+
+
+
+  const onDirectory = () => /^\/directory(\/|$)/.test(location.pathname);
+  const syncPanel = () => {
+    panel.style.display = onDirectory() ? '' : 'none';
+  };
+  syncPanel();
+
   function show(message) {
-    panel.textContent =
-      `Фільтр: ${enabled ? 'ON' : 'OFF'}\n${message}\nКліків: ${clicked}, невдач: ${failed}`;
+    toggle.textContent = enabled ? '⏸ Стоп' : '▶ Старт';
+    status.textContent = `Помилок: ${failed}`;
     console.log('[TNI]', message);
   }
 
@@ -73,11 +123,8 @@
   };
 
   async function run() {
-    if (running || !enabled) return;
-    if (!location.pathname.startsWith('/directory')) {
-      show('Чекаю: це не сторінка каталогу');
-      return;
-    }
+    syncPanel();
+    if (!onDirectory() || running || !enabled) return;
     running = true;
     try {
       const cards = [...document.querySelectorAll('article')];
@@ -90,7 +137,7 @@
       }
 
       for (const card of targets) {
-        if (!enabled) break;
+        if (!enabled || !onDirectory()) break;
         if (!card.isConnected) continue;
         const ch = channelOf(card);
         done.add(ch);
@@ -115,7 +162,7 @@
     }
   }
 
-  panel.onclick = () => {
+  toggle.onclick = () => {
     enabled = !enabled;
     localStorage.setItem('tni', enabled ? 'on' : 'off');
     show(enabled ? 'Увімкнено' : 'Вимкнено');
