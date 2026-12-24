@@ -36,12 +36,12 @@
     console.log('[TNI]', message);
   }
 
-  async function waitFor(fn, timeout = 2000) {
+  async function waitFor(fn, timeout = 500) {
     const t0 = Date.now();
     while (Date.now() - t0 < timeout) {
       const r = fn();
       if (r) return r;
-      await sleep(60);
+      await sleep(30);
     }
     return null;
   }
@@ -91,7 +91,7 @@
         done.add(ch);
         show(`${ALERT}: ${ch}`);
 
-        card.scrollIntoView({ block: 'center' });
+        //card.scrollIntoView({ block: 'center' });
         card.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
         const btn = await waitFor(() => menuBtn(card), 1000);
         if (!btn) { failed++; show(`Немає кнопки меню: ${ch}`); continue; }
@@ -104,7 +104,7 @@
         clicked++;
         const changed = await waitFor(() => !card.isConnected || !hasTag(card), 3000);
         show(changed ? `Усунено: ${ch}` : `Клік без видимої зміни: ${ch}`);
-        await sleep(700);
+        await sleep(300);
       }
     } finally {
       running = false;
