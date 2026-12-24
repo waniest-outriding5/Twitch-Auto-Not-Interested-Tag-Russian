@@ -4,7 +4,7 @@
 // @grant        none
 // @run-at       document-idle
 // @namespace    https://github.com/USER/REPO
-// @version      1.0.1
+// @version      1.0.2
 // @description  Натискає «Нецікаво» для стрімів із тегом «Русский» у каталозі Twitch
 // @updateURL    https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
 // @downloadURL  https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
