@@ -3,7 +3,7 @@
 // @match        https://www.twitch.tv/*
 // @grant        none
 // @run-at       document-idle
-// @namespace    https://github.com/USER/REPO
+// @namespace    https://github.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian
 // @version      1.1.0
 // @description  Натискає «Нецікаво» для стрімів із тегом «Русский» у каталозі Twitch
 // @updateURL    https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
