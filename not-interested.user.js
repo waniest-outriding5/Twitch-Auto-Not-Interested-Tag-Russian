@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const TARGET_TAGS = new Set(['русский', 'russian']);
+  const TARGET_TAGS = new Set(['русский', 'russian', 'ru', 'ру']);
   const NI_TEXT = ['нецікаво', 'не цікавить', 'not interested', 'не интересует'];
   const ALERT = 'Обережно, на екрані русня, проводжу усунення';
 
