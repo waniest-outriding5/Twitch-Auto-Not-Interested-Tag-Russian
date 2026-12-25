@@ -4,7 +4,7 @@
 // @grant        none
 // @run-at       document-idle
 // @namespace    https://github.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian
-// @version      1.1.2
+// @version      1.1.3
 // @description  Натискає «Нецікаво» для стрімів із тегом «Русский» у каталозі Twitch
 // @updateURL    https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
 // @downloadURL  https://raw.githubusercontent.com/waniest-outriding5/Twitch-Auto-Not-Interested-Tag-Russian/main/not-interested.user.js
@@ -178,8 +178,16 @@
           if (!btn) { failed++; show(`Немає кнопки меню: ${ch}`); continue; }
   
           btn.click();
-          const item = await waitFor(findNI);
-          if (!item) { failed++; btn.click(); show(`Немає «Нецікаво»: ${ch}`); continue; }
+          const item = await waitFor(findNI, 2000);
+          if (!item) {
+            failed++;
+            console.log('[TNI] кнопка:', btn.outerHTML);
+            console.log('[TNI] меню:', [...document.querySelectorAll('[role="menu"], [role="dialog"], .tw-balloon')]
+              .map(m => m.innerText).join(' | '));
+            btn.click();
+            show(`Немає «Нецікаво»: ${ch}`);
+            continue;
+          }
   
           item.click();
           clicked++;
