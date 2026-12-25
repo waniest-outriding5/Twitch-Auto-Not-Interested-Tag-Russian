@@ -30,7 +30,7 @@ Userscript, який у каталозі Twitch знаходить стріми 
 **Варіант Б (вручну):**
 
 1. Значок Tampermonkey → **Створити новий скрипт** (Create a new script).
-2. Видали шаблон і встав код із `twitch-auto-not-interested.user.js`.
+2. Видали шаблон і встав код із `not-interested.user.js`.
 3. Збережи: `Ctrl+S` (macOS: `Cmd+S`).
 
 ## Використання
